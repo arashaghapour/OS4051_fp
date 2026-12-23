@@ -33,8 +33,7 @@ sys_mutexlab(void)
   if ((ticket & 1) == 0) {
     restore_interrupts = intr_get();
     intr_off();
-    while (__atomic_load_n(&mutexlab_arrivals, __ATOMIC_ACQUIRE) <
-           ticket + 2) {
+    while (__atomic_load_n(&mutexlab_arrivals, __ATOMIC_ACQUIRE) < ticket + 2) {
       yield();
     }
   }

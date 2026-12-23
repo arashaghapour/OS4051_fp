@@ -67,8 +67,7 @@ main(void)
   close(ready[1]);
   close(start[0]);
 
-  if (read(ready[0], &token, 1) != 1 ||
-      read(ready[0], &token, 1) != 1) {
+  if (read(ready[0], &token, 1) != 1 || read(ready[0], &token, 1) != 1) {
     fprintf(2, "mutexrace: children did not reach barrier\n");
     exit(1);
   }
