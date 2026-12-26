@@ -12,8 +12,11 @@ jobs:
       - run: ./test-xv6.py crash
 
   macos:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v7
-      - run: brew install riscv64-elf-gcc
-      - run: make kernel/kernel fs.img
+      - run: |
+          curl -fsSL -o "$RUNNER_TEMP/riscv-gcc.tar.gz" https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack/releases/download/v15.2.0-1/xpack-riscv-none-elf-gcc-15.2.0-1-darwin-x64.tar.gz
+          tar -xzf "$RUNNER_TEMP/riscv-gcc.tar.gz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/xpack-riscv-none-elf-gcc-15.2.0-1/bin" >> "$GITHUB_PATH"
+      - run: make TOOLPREFIX=riscv-none-elf- "CC=riscv-none-elf-gcc -mabi=lp64" "LD=riscv-none-elf-ld -m elf64lriscv" kernel/kernel fs.img
